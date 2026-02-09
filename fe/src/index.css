@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  min-width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Title trên cùng */
+.title {
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 7rem);
+  text-align: center;
+  width: 100vw;
+}
+
+/* content chính */
+.content {
+  font-size: clamp(1rem, 8vw, 20rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  width: 100vw;
+}
+
+.highlight {
+  font-weight: 800;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+  font-size: clamp(1rem, 5vw, 5rem);
+}
+
+/* Thời gian */
+.time {
+  font-weight: 900;
+  font-family: monospace;
+}

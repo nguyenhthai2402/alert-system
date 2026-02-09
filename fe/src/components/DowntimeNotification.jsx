@@ -1,0 +1,53 @@
+import { calculateElapsedTime } from "../utils/formatTime";
+import { formatFixer } from "../utils/formatFixer";
+
+export default function DowntimeNotification({
+  data,
+  title,
+  bgColor,
+  color,
+  highlightText,
+}) {
+  const waitingTime = calculateElapsedTime(
+    data?.baseSeconds,
+    data?.startRealTime,
+  );
+
+  return (
+    <div
+      className="container"
+      style={{
+        backgroundColor: bgColor,
+        color: color,
+      }}
+    >
+      <h1 className="title">{title}</h1>
+
+      <div
+        className="content"
+        style={{
+          fontSize: "clamp(1rem, 10vw, 20rem)",
+          lineHeight: "1.4",
+        }}
+      >
+        Chuyền{" "}
+        <span className="highlight" style={{ color: highlightText }}>
+          {data?.Line}
+        </span>
+        <br />
+        cần{" "}
+        <span className="highlight" style={{ color: highlightText }}>
+          {formatFixer(data.fixer)}
+        </span>{" "}
+        hỗ trợ
+      </div>
+
+      <div className="footer">
+        Thời gian đã trôi qua{" "}
+        <span className="time" style={{ color: highlightText }}>
+          {waitingTime}
+        </span>
+      </div>
+    </div>
+  );
+}
