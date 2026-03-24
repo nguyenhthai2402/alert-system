@@ -24,7 +24,7 @@ function TranscodingPage() {
         setNotificationQueue((prevQueue) => {
           const existingIds = new Set(prevQueue.map((item) => item.id));
           const newItems = queueItems.filter(
-            (item) => !existingIds.has(item.id)
+            (item) => !existingIds.has(item.id),
           );
           const updatedQueue = [...prevQueue, ...newItems];
 

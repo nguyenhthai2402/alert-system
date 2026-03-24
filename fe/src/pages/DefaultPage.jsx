@@ -21,12 +21,14 @@ import eval9 from "../assets/evaluation-criteria/9.jpg";
 import img1 from "../assets/1/1.png";
 import img2 from "../assets/1/2.png";
 import img3 from "../assets/1/3.png";
-import img4 from "../assets/1/4.png";
+// import img4 from "../assets/1/4.png";
 import img5 from "../assets/1/5.png";
 import img6 from "../assets/1/6.png";
 import img7 from "../assets/1/7.png";
 import img8 from "../assets/1/8.png";
 
+// video
+// import video from "../assets/video-giay.mp4";
 export default function DefaultPage() {
   // Danh sách toàn bộ ảnh
   const images = [
@@ -48,7 +50,7 @@ export default function DefaultPage() {
     img1,
     img2,
     img3,
-    img4,
+    // img4,
     img5,
     img6,
     img7,
@@ -93,3 +95,34 @@ export default function DefaultPage() {
     </>
   );
 }
+
+// import video from "../assets/video-giay.mp4";
+
+// export default function DefaultPage() {
+//   return (
+//     <div
+//       style={{
+//         width: "100vw",
+//         height: "100vh",
+//         display: "flex",
+//         justifyContent: "center",
+//         alignItems: "center",
+//         background: "#000",
+//         overflow: "hidden",
+//       }}
+//     >
+//       <video
+//         src={video}
+//         autoPlay
+//         loop
+//         muted={true}
+//         controls={false}
+//         style={{
+//           width: "100%",
+//           height: "100%",
+//           objectFit: "contain",
+//         }}
+//       />
+//     </div>
+//   );
+// }

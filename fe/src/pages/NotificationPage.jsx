@@ -38,59 +38,85 @@ export default function NotificationPage() {
       let updated = [...prev];
 
       // --- Downtime (xử lý cả status 1 và 2) ---
+      // if (newData.downtimeData) {
+      //   const details = newData.downtimeData.detail || [];
+
+      //   // Lấy danh sách ID downtime hiện tại
+      //   const currentDowntimeIds = updated
+      //     .filter((n) => n.type.startsWith("downtime"))
+      //     .map((n) => n.id);
+
+      //   // Lấy danh sách ID downtime mới
+      //   const newDowntimeIds = details.map((item) => {
+      //     const status = item.status || 1;
+      //     return `downtime-${item.Line}-${status}`;
+      //   });
+
+      //   // XÓA CHỈ các downtime không còn tồn tại
+      //   updated = updated.filter(
+      //     (n) =>
+      //       !n.type.startsWith("downtime") || newDowntimeIds.includes(n.id),
+      //   );
+
+      //   // Thêm downtime mới (chỉ những cái chưa có)
+      //   details.forEach((item) => {
+      //     const status = item.status || 1;
+      //     const id = `downtime-${item.Line}-${status}`;
+      //     const type = status === 2 ? "downtimeStatus2" : "downtime";
+
+      //     if (!currentDowntimeIds.includes(id)) {
+      //       updated.push({
+      //         type,
+      //         data: {
+      //           ...item,
+      //           baseSeconds: item.total_seconds || 0,
+      //           startRealTime: Date.now(),
+      //         },
+      //         id,
+      //         startTime: null,
+      //         duration: NOTIFICATION_DURATION,
+      //       });
+      //     } else {
+      //       // Cập nhật data cho notification đã tồn tại
+      //       const existingIndex = updated.findIndex((n) => n.id === id);
+      //       if (existingIndex !== -1) {
+      //         updated[existingIndex] = {
+      //           ...updated[existingIndex],
+      //           data: {
+      //             ...updated[existingIndex].data,
+      //             baseSeconds: item.total_seconds || 0,
+      //             startRealTime: Date.now(),
+      //           },
+      //         };
+      //       }
+      //     }
+      //   });
+      // }
+
       if (newData.downtimeData) {
         const details = newData.downtimeData.detail || [];
 
-        // Lấy danh sách ID downtime hiện tại
-        const currentDowntimeIds = updated
-          .filter((n) => n.type.startsWith("downtime"))
-          .map((n) => n.id);
-
-        // Lấy danh sách ID downtime mới
-        const newDowntimeIds = details.map((item) => {
-          const status = item.status || 1;
-          return `downtime-${item.Line}-${status}`;
-        });
-
-        // XÓA CHỈ các downtime không còn tồn tại
-        updated = updated.filter(
-          (n) =>
-            !n.type.startsWith("downtime") || newDowntimeIds.includes(n.id),
-        );
-
-        // Thêm downtime mới (chỉ những cái chưa có)
-        details.forEach((item) => {
+        const newList = details.map((item) => {
           const status = item.status || 1;
           const id = `downtime-${item.Line}-${status}`;
           const type = status === 2 ? "downtimeStatus2" : "downtime";
 
-          if (!currentDowntimeIds.includes(id)) {
-            updated.push({
-              type,
-              data: {
-                ...item,
-                baseSeconds: item.total_seconds || 0,
-                startRealTime: Date.now(),
-              },
-              id,
-              startTime: null,
-              duration: NOTIFICATION_DURATION,
-            });
-          } else {
-            // Cập nhật data cho notification đã tồn tại
-            const existingIndex = updated.findIndex((n) => n.id === id);
-            if (existingIndex !== -1) {
-              updated[existingIndex] = {
-                ...updated[existingIndex],
-                data: {
-                  ...updated[existingIndex].data,
-                  baseSeconds: item.total_seconds || 0,
-                  startRealTime: Date.now(),
-                },
-              };
-            }
-          }
+          return {
+            type,
+            data: {
+              ...item,
+              baseSeconds: item.total_seconds || 0,
+              startRealTime: Date.now(),
+            },
+            id,
+          };
         });
+
+        // 🔥 QUAN TRỌNG: replace hoàn toàn downtime
+        updated = [
+          ...updated.filter((n) => !n.type.startsWith("downtime")),
+          ...newList,
+        ];
       }
 
       // --- Stopline ---
